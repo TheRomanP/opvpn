@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Оплата VPN подписки</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="40" height="40" rx="8" fill="url(#gradient)"/>
+                    <path d="M12 20L18 14L28 24" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 20L18 26L28 16" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <defs>
+                        <linearGradient id="gradient" x1="0" y1="0" x2="40" y2="40">
+                            <stop offset="0%" stop-color="#4a9eff"/>
+                            <stop offset="100%" stop-color="#1a73e8"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <h1>VPN Payment</h1>
+            </div>
+        </header>
+
+        <!-- Plan Info Card -->
+        <div class="plan-card">
+            <div class="plan-header">
+                <h2 id="planName">Premium VPN</h2>
+                <span class="plan-duration" id="planDuration">30 дней</span>
+            </div>
+            <div class="plan-features">
+                <div class="feature">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <path d="M13.3337 4L6.00033 11.3333L2.66699 8" stroke="#4a9eff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span>Безлимитный трафик</span>
+                </div>
+                <div class="feature">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <path d="M13.3337 4L6.00033 11.3333L2.66699 8" stroke="#4a9eff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span>Высокая скорость</span>
+                </div>
+                <div class="feature">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <path d="M13.3337 4L6.00033 11.3333L2.66699 8" stroke="#4a9eff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span>Все локации</span>
+                </div>
+                <div class="feature">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <path d="M13.3337 4L6.00033 11.3333L2.66699 8" stroke="#4a9eff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span>Поддержка 24/7</span>
+                </div>
+            </div>
+            <div class="price-section">
+                <div class="price-label">Стоимость:</div>
+                <div class="price-wrapper">
+                    <span class="original-price" id="originalPrice" style="display: none;">500 ₽</span>
+                    <span class="current-price" id="currentPrice">500 ₽</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Promo Code Section -->
+        <div class="promo-section">
+            <div class="promo-input-wrapper">
+                <input type="text" id="promoInput" class="promo-input" placeholder="Введите промокод">
+                <button type="button" id="applyPromoBtn" class="promo-btn">Применить</button>
+            </div>
+            <div id="promoMessage" class="promo-message"></div>
+        </div>
+
+        <!-- Payment Form -->
+        <form id="paymentForm" class="payment-form">
+            <h3>Данные карты</h3>
+            
+            <div class="form-group">
+                <label for="cardNumber">Номер карты</label>
+                <div class="card-input-wrapper">
+                    <input type="text" id="cardNumber" class="form-control" placeholder="1234 5678 9012 3456" maxlength="19" required>
+                    <div class="card-icons">
+                        <span class="card-icon" data-type="visa">💳</span>
+                        <span class="card-icon" data-type="mastercard">💳</span>
+                        <span class="card-icon" data-type="mir">💳</span>
+                    </div>
+                </div>
+                <span class="error-message" id="cardNumberError"></span>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="expiryDate">Срок действия</label>
+                    <input type="text" id="expiryDate" class="form-control" placeholder="MM/YY" maxlength="5" required>
+                    <span class="error-message" id="expiryDateError"></span>
+                </div>
+                <div class="form-group">
+                    <label for="cvv">CVV</label>
+                    <input type="text" id="cvv" class="form-control" placeholder="123" maxlength="3" required>
+                    <span class="error-message" id="cvvError"></span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="cardHolder">Имя держателя карты</label>
+                <input type="text" id="cardHolder" class="form-control" placeholder="IVAN IVANOV" required>
+                <span class="error-message" id="cardHolderError"></span>
+            </div>
+
+            <button type="submit" class="submit-btn" id="submitBtn">
+                <span class="btn-text">Оплатить <span id="finalPrice">500 ₽</span></span>
+                <span class="btn-loader" style="display: none;">
+                    <svg class="spinner" width="20" height="20" viewBox="0 0 50 50">
+                        <circle class="path" cx="25" cy="25" r="20" fill="none" stroke-width="5"></circle>
+                    </svg>
+                </span>
+            </button>
+        </form>
+
+        <!-- Security Info -->
+        <div class="security-info">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M8 1.33334L13.3333 3.33334V7.33334C13.3333 10.6667 11 13.6667 8 14.6667C5 13.6667 2.66667 10.6667 2.66667 7.33334V3.33334L8 1.33334Z" stroke="#4a9eff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Ваши данные защищены и не передаются третьим лицам</span>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="success-icon">
+                <svg width="60" height="60" viewBox="0 0 60 60" fill="none">
+                    <circle cx="30" cy="30" r="28" stroke="#4a9eff" stroke-width="4"/>
+                    <path d="M17 30L26 39L43 22" stroke="#4a9eff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <h2>Оплата успешна!</h2>
+            <p>Ваша подписка активирована. Конфигурационный файл будет отправлен в чат с ботом.</p>
+            <button class="close-modal-btn" id="closeModalBtn">Вернуться в бот</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
